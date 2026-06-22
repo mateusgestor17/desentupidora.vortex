@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desentupimento Profissional com Garantia | Vortex Company</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:      #091812;
+            --bg-s:    #0d1f17;
+            --bg-c:    #112016;
+            --bg-cd:   #0b1a10;
+            --gold:    #C9A84C;
+            --gold-h:  #d4b660;
+            --white:   #FFFFFF;
+            --muted:   #7a9080;
+            --border:  rgba(201,168,76,.18);
+            --border2: rgba(255,255,255,.07);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+        /* ── labels ── */
+        .label {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        /* ── buttons ── */
+        .btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            transition: all .2s;
+            cursor: pointer;
+            border: 2px solid var(--gold);
+        }
+        .btn-gold  { background: var(--gold); color: #09150d; }
+        .btn-gold:hover { background: var(--gold-h); transform: translateY(-1px); }
+        .btn-out   { background: transparent; color: var(--gold); }
+        .btn-out:hover { background: rgba(201,168,76,.07); }
+
+        /* ══════════════════════════════════════
+           HERO
+        ══════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 100px 28px 80px;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        /* geometric decoration – left side */
+        .hero-deco {
+            position: absolute;
+            left: 0; top: 0;
+            width: 46%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            margin-left: auto;
+            max-width: 620px;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 3.8vw, 50px);
+            font-weight: 900;
+            line-height: 1.13;
+            margin-bottom: 6px;
+        }
+        .hero h1 em { font-style: italic; color: var(--gold); }
+
+        .hero-brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 46px;
+            color: var(--gold);
+            display: block;
+            margin: 6px 0 18px;
+            line-height: 1;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.75;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+
+        .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+
+        .hero-trust {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .hero-trust span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* ══════════════════════════════════════
+           STATS
+        ══════════════════════════════════════ */
+        .stats {
+            background: var(--bg-cd);
+            border-top: 1px solid var(--border2);
+            border-bottom: 1px solid var(--border2);
+            padding: 38px 28px;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-n {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .stat-l {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+        }
+
+        /* ══════════════════════════════════════
+           PROBLEMA
+        ══════════════════════════════════════ */
+        .sec-problem { padding: 96px 28px; }
+        .prob-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+        .prob-left h2 {
+            font-size: clamp(22px, 2.8vw, 36px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        .prob-left p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+        .prob-list { list-style: none; }
+        .prob-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border2);
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+        .prob-list li::before {
+            content: '→';
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ══════════════════════════════════════
+           ESTRATÉGIA (5 cards)
+        ══════════════════════════════════════ */
+        .sec-strat {
+            padding: 96px 28px;
+            background: var(--bg-s);
+        }
+        .sec-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .sec-head h2 {
+            font-size: clamp(22px, 2.8vw, 38px);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .sec-head p { font-size: 14px; color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+        .strat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+        .strat-card {
+            background: var(--bg-c);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 22px 18px;
+        }
+        .strat-num {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--gold);
+            opacity: .45;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .strat-card h3 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            line-height: 1.35;
+        }
+        .strat-card p { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+        /* ══════════════════════════════════════
+           FIT SECTION
+        ══════════════════════════════════════ */
+        .sec-fit { padding: 96px 28px; }
+        .fit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .fit-card {
+            background: var(--bg-c);
+            border: 1px solid var(--border2);
+            border-radius: 12px;
+            padding: 34px;
+        }
+        .fit-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border2);
+        }
+        .fit-list { list-style: none; }
+        .fit-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 7px 0;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .fit-list li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .fit-note {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* ══════════════════════════════════════
+           MÓDULOS / ACCORDION
+        ══════════════════════════════════════ */
+        .sec-mod {
+            padding: 96px 28px;
+            background: var(--bg-s);
+        }
+        .accordion { margin-top: 40px; }
+        .acc-item { border-bottom: 1px solid var(--border2); }
+        .acc-hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            cursor: pointer;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--white);
+            transition: color .2s;
+            user-select: none;
+        }
+        .acc-hd:hover { color: var(--gold); }
+        .acc-icon {
+            font-size: 22px;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-left: 16px;
+            transition: transform .3s;
+            line-height: 1;
+        }
+        .acc-item.open .acc-icon { transform: rotate(45deg); }
+        .acc-body {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.75;
+            padding-bottom: 20px;
+            display: none;
+        }
+        .acc-item.open .acc-body { display: block; }
+        .sec-cta { text-align: center; margin-top: 48px; }
+
+        /* ══════════════════════════════════════
+           SOBRE / EXPERT
+        ══════════════════════════════════════ */
+        .sec-about { padding: 96px 28px; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.55fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-img {
+            border-radius: 12px;
+            background: var(--bg-c);
+            border: 1px solid var(--border2);
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-direction: column;
+            gap: 20px;
+            padding: 40px;
+        }
+        .about-img img {
+            max-width: 180px;
+            max-height: 180px;
+            object-fit: contain;
+            filter: brightness(1.1);
+        }
+        .about-img-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--gold);
+            text-align: center;
+        }
+        .about-text h2 {
+            font-size: clamp(22px, 2.6vw, 34px);
+            font-weight: 800;
+            margin-bottom: 22px;
+        }
+        .about-text p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        /* ══════════════════════════════════════
+           OFERTA / PREÇO
+        ══════════════════════════════════════ */
+        .sec-offer {
+            padding: 96px 28px;
+            background: var(--bg-s);
+        }
+        .offer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 56px;
+            align-items: start;
+            margin-top: 50px;
+        }
+        .offer-list { list-style: none; }
+        .offer-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border2);
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .offer-list li .ck { color: var(--gold); font-size: 15px; flex-shrink: 0; }
+
+        .price-box {
+            background: var(--bg-c);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 38px 32px;
+            text-align: center;
+            position: sticky;
+            top: 24px;
+        }
+        .price-old {
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+        .price-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 8px;
+        }
+        .price-val {
+            font-size: 58px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .price-val sup { font-size: 28px; vertical-align: super; font-weight: 700; }
+        .price-inst {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+        .price-box .btn { width: 100%; display: block; text-align: center; margin-bottom: 14px; }
+        .price-pay { font-size: 11px; color: var(--muted); margin-bottom: 24px; }
+        .guarantee {
+            border-top: 1px solid var(--border2);
+            padding-top: 20px;
+            margin-top: 6px;
+        }
+        .guarantee h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .guarantee p { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+        /* ══════════════════════════════════════
+           FAQ
+        ══════════════════════════════════════ */
+        .sec-faq { padding: 96px 28px; }
+
+        /* ══════════════════════════════════════
+           FOOTER
+        ══════════════════════════════════════ */
+        footer {
+            background: var(--bg-cd);
+            border-top: 1px solid var(--border2);
+            padding: 28px;
+            text-align: center;
+        }
+        footer p { font-size: 12px; color: var(--muted); }
+
+        /* ══════════════════════════════════════
+           WHATSAPP FLOAT
+        ══════════════════════════════════════ */
+        .wa-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(37,211,102,.45);
+            text-decoration: none;
+            transition: transform .2s;
+        }
+        .wa-float:hover { transform: scale(1.08); }
+        .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+        /* ══════════════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .strat-grid { grid-template-columns: repeat(3, 1fr); }
+            .strat-grid > *:nth-child(4),
+            .strat-grid > *:nth-child(5) { grid-column: span 1; }
+        }
+        @media (max-width: 860px) {
+            .hero-deco { opacity: .12; }
+            .hero-content { margin-left: 0; max-width: 100%; }
+            .prob-grid,
+            .fit-grid,
+            .about-grid,
+            .offer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .strat-grid { grid-template-columns: repeat(2, 1fr); }
+            .strat-grid > *:last-child { grid-column: 1 / -1; }
+            .stats-row { gap: 36px; }
+        }
+        @media (max-width: 560px) {
+            .hero-cta { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+            .strat-grid { grid-template-columns: 1fr; }
+            .strat-grid > *:last-child { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero">
+
+    <!-- Decoração geométrica esquerda (tubulações estilizadas) -->
+    <svg class="hero-deco" viewBox="0 0 520 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#C9A84C" stroke-width="1" fill="none">
+            <!-- linhas verticais -->
+            <line x1="70"  y1="0"   x2="70"  y2="900" opacity=".5"/>
+            <line x1="150" y1="80"  x2="150" y2="900" opacity=".4"/>
+            <line x1="230" y1="0"   x2="230" y2="820" opacity=".35"/>
+            <line x1="310" y1="120" x2="310" y2="900" opacity=".3"/>
+            <line x1="400" y1="40"  x2="400" y2="860" opacity=".25"/>
+            <!-- linhas horizontais -->
+            <line x1="0"   y1="180" x2="520" y2="180" opacity=".4"/>
+            <line x1="0"   y1="380" x2="420" y2="380" opacity=".3"/>
+            <line x1="70"  y1="580" x2="520" y2="580" opacity=".35"/>
+            <line x1="0"   y1="750" x2="350" y2="750" opacity=".25"/>
+            <!-- diagonais -->
+            <line x1="0"   y1="0"   x2="280" y2="900" opacity=".2"/>
+            <line x1="120" y1="0"   x2="520" y2="680" opacity=".15"/>
+            <line x1="0"   y1="200" x2="380" y2="900" opacity=".18"/>
+            <!-- cotovelos -->
+            <path d="M70,180 L150,180 L150,80"  opacity=".6"/>
+            <path d="M230,380 L310,380 L310,280" opacity=".5"/>
+            <path d="M70,580 L150,580 L150,680" opacity=".55"/>
+            <path d="M310,750 L400,750 L400,660" opacity=".45"/>
+            <!-- nós / junções -->
+            <rect x="65"  y="175" width="10" height="10" opacity=".7"/>
+            <rect x="145" y="75"  width="10" height="10" opacity=".7"/>
+            <rect x="225" y="375" width="10" height="10" opacity=".6"/>
+            <rect x="305" y="275" width="10" height="10" opacity=".6"/>
+            <rect x="65"  y="575" width="10" height="10" opacity=".65"/>
+            <rect x="145" y="675" width="10" height="10" opacity=".6"/>
+            <rect x="305" y="745" width="10" height="10" opacity=".55"/>
+            <rect x="395" y="655" width="10" height="10" opacity=".5"/>
+            <!-- círculos de válvula -->
+            <circle cx="230" cy="180" r="6" opacity=".5"/>
+            <circle cx="150" cy="380" r="6" opacity=".45"/>
+            <circle cx="400" cy="580" r="6" opacity=".4"/>
+        </g>
+    </svg>
+
+    <div class="hero-inner">
+        <div class="hero-content">
+            <span class="label">SOLUÇÃO DESENTUPIMENTO PROFISSIONAL</span>
+            <h1>Desentupimento para Residências e Empresas: <em>Resolva qualquer entupimento</em> com rapidez e garantia</h1>
+            <span class="hero-brand">Vortex Company</span>
+            <p class="hero-sub">Descubra como resolver qualquer problema de entupimento na sua casa ou empresa de forma rápida, eficaz e sem dor de cabeça — por apenas R$47.</p>
+            <div class="hero-cta">
+                <a href="#oferta" class="btn btn-gold">QUERO RESOLVER MEU ENTUPIMENTO</a>
+                <a href="#metodo" class="btn btn-out">Ver como funciona</a>
+            </div>
+            <div class="hero-trust">
+                <span>✓ Atendimento 24h</span>
+                <span>✓ Garantia de resultado</span>
+                <span>✓ Chega em até 1 hora</span>
+                <span>✓ Sem sujeira ou dano</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ STATS ════════════════════ -->
+<div class="stats">
+    <div class="container">
+        <div class="stats-row">
+            <div class="stat">
+                <span class="stat-n">500+</span>
+                <span class="stat-l">Atendimentos</span>
+            </div>
+            <div class="stat">
+                <span class="stat-n">R$ 2M+</span>
+                <span class="stat-l">Em danos evitados</span>
+            </div>
+            <div class="stat">
+                <span class="stat-n">4.9</span>
+                <span class="stat-l">Avaliação média</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════ PROBLEMA ════════════════════ -->
+<section class="sec-problem" id="problema">
+    <div class="container">
+        <div class="prob-grid">
+            <div class="prob-left">
+                <span class="label">O PROBLEMA</span>
+                <h2>Por que tantos imóveis sofrem com entupimentos recorrentes?</h2>
+                <p>A maioria das pessoas tenta resolver o problema sozinha ou chama quem cobra barato — e acaba gastando muito mais depois.</p>
+            </div>
+            <div class="prob-right">
+                <ul class="prob-list">
+                    <li>Usam produtos químicos que corroem a tubulação e pioram o problema a longo prazo</li>
+                    <li>Chamam profissionais sem equipamento adequado que não resolvem de verdade</li>
+                    <li>Gastam fortunas em reformas desnecessárias por diagnóstico errado</li>
+                    <li>Sofrem com mau cheiro e acúmulo de sujeira no ambiente por dias</li>
+                    <li>Ficam horas esperando um profissional que simplesmente não aparece</li>
+                    <li>O problema volta semanas depois porque foi resolvido pela metade</li>
+                    <li>O entupimento se alastra para outras partes da tubulação por descuido</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ ESTRATÉGIA ════════════════════ -->
+<section class="sec-strat" id="metodo">
+    <div class="container">
+        <div class="sec-head">
+            <span class="label">A METODOLOGIA</span>
+            <h2>A metodologia de desentupimento validada para qualquer situação</h2>
+            <p>Um processo aplicado em centenas de atendimentos com sucesso há mais de 5 anos.</p>
+        </div>
+        <div class="strat-grid">
+            <div class="strat-card">
+                <div class="strat-num">01</div>
+                <h3>Diagnóstico Preciso</h3>
+                <p>Identificamos a causa raiz do entupimento antes de agir, evitando retrabalho e danos desnecessários à tubulação.</p>
+            </div>
+            <div class="strat-card">
+                <div class="strat-num">02</div>
+                <h3>Equipamentos que resolvem qualquer obstrução</h3>
+                <p>Tecnologia de ponta — rotativas e hidrojateamento de alta pressão — para remover qualquer tipo de bloqueio.</p>
+            </div>
+            <div class="strat-card">
+                <div class="strat-num">03</div>
+                <h3>Use a urgência a seu favor</h3>
+                <p>Atendemos emergências com chegada em até 1 hora. Porque o seu tempo é valioso e o problema não pode esperar.</p>
+            </div>
+            <div class="strat-card">
+                <div class="strat-num">04</div>
+                <h3>Vire referência de limpeza no seu condomínio</h3>
+                <p>Processo 100% limpo e seguro — trabalhamos sem sujeira, sem odor e sem qualquer dano à sua propriedade.</p>
+            </div>
+            <div class="strat-card">
+                <div class="strat-num">05</div>
+                <h3>Escale sem perder o resultado</h3>
+                <p>Garantia total de resultado: se o problema voltar, voltamos sem custo. Sem desculpas, sem burocracia.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ FIT ════════════════════ -->
+<section class="sec-fit" id="publico">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Veja se faz sentido para o seu momento</h2>
+        </div>
+        <div class="fit-grid">
+            <div class="fit-card">
+                <div class="fit-title">Você vive com entupimentos frequentes</div>
+                <ul class="fit-list">
+                    <li>Sua pia ou ralo entope toda semana sem motivo aparente</li>
+                    <li>O vaso sanitário não descarrega corretamente</li>
+                    <li>Há mau cheiro vindo das tubulações ou ralos</li>
+                    <li>A caixa de gordura nunca foi limpa adequadamente</li>
+                    <li>Quer resolver de uma vez por todas, sem gambiarra</li>
+                    <li>Quer um profissional que apareça na hora marcada</li>
+                </ul>
+            </div>
+            <div class="fit-card">
+                <div class="fit-title">Você é síndico ou gestor de tráfego de imóveis</div>
+                <ul class="fit-list">
+                    <li>Tem vários banheiros e cozinhas para manter</li>
+                    <li>Precisa de um parceiro de confiança sempre disponível</li>
+                    <li>Quer evitar reclamações e conflitos entre moradores</li>
+                    <li>Precisa de laudo técnico do serviço para prestação de contas</li>
+                    <li>Busca preço justo com qualidade e garantia real</li>
+                </ul>
+            </div>
+        </div>
+        <p class="fit-note">Conteúdo desenvolvido para quem precisa de uma solução rápida e definitiva — não de mais promessas vazias.</p>
+    </div>
+</section>
+
+<!-- ════════════════════ MÓDULOS / SERVIÇOS ════════════════════ -->
+<section class="sec-mod" id="servicos">
+    <div class="container">
+        <div class="sec-head">
+            <span class="label">O QUE VOCÊ VAI RESOLVER</span>
+            <h2>Tudo o que você vai dominar</h2>
+            <p>Clique abaixo para ver cada tipo de atendimento disponível na Vortex Company.</p>
+        </div>
+
+        <div class="accordion">
+            <div class="acc-item open">
+                <div class="acc-hd">
+                    O guia definitivo para pias, ralos e cozinhas entupidas
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Atuamos em pias de cozinha, lavatórios, banheiros e ralos de chuveiro. Utilizamos equipamento rotativo e hidrojateamento para remover gordura, resíduos e sujeira acumulada de uma vez por todas.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Atraia clientes prontos para fechar negócio com vasos sanitários
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Desentupimos vasos sanitários e tubulações de esgoto com diagnóstico preciso e solução no mesmo dia. Sem improviso, sem gambiarras.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Como se destacar da concorrência com limpeza de caixas e fossas
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Realizamos limpeza e manutenção de caixas de gordura e fossas sépticas com caminhão limpa-fossa e equipamento especializado, incluindo laudo técnico do serviço.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Obtenha um profissional disponível 24h e conectado com você
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Atendemos 24 horas por dia, 7 dias por semana, inclusive feriados. Entupimento não escolhe hora — a Vortex Company também não.
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-cta">
+            <a href="#oferta" class="btn btn-gold">QUERO CONTRATAR AGORA</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ SOBRE / VORTEX ════════════════════ -->
+<section class="sec-about" id="sobre">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="assets/logo.png" alt="Vortex Company Logo"
+                     style="max-width:200px;max-height:200px;object-fit:contain;"
+                     onerror="this.style.display='none';document.getElementById('logo-svg').style.display='block'">
+                <!-- SVG fallback da logo Vortex Company -->
+                <svg id="logo-svg" viewBox="0 0 200 220" width="200" xmlns="http://www.w3.org/2000/svg" style="display:none">
+                    <rect width="200" height="220" fill="#000"/>
+                    <!-- funil -->
+                    <polygon points="60,40 140,40 110,95 90,95" fill="none" stroke="#fff" stroke-width="3"/>
+                    <!-- tubo -->
+                    <line x1="90" y1="95" x2="90" y2="115" stroke="#fff" stroke-width="3"/>
+                    <line x1="110" y1="95" x2="110" y2="115" stroke="#fff" stroke-width="3"/>
+                    <!-- espiral -->
+                    <path d="M100,115 C80,120 72,135 85,145 C98,155 118,148 120,135 C122,122 108,112 95,118"
+                          fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <!-- seta para cima -->
+                    <line x1="120" y1="135" x2="135" y2="108" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    <polyline points="128,108 135,108 135,115" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- V -->
+                    <polyline points="88,55 100,80 112,55" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- texto VORTEX -->
+                    <text x="100" y="168" font-family="Arial,sans-serif" font-size="22" font-weight="900" fill="#fff" text-anchor="middle" letter-spacing="4">VORTEX</text>
+                    <!-- texto COMPANY -->
+                    <text x="100" y="186" font-family="Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle" letter-spacing="6">COMPANY</text>
+                </svg>
+                <span class="about-img-name">Vortex Company</span>
+            </div>
+            <div class="about-text">
+                <h2>Vortex Company</h2>
+                <p>Somos a Vortex Company, especialistas em desentupimento e saneamento com um propósito claro: acabar com o sofrimento das pessoas causado por entupimentos de uma vez por todas.</p>
+                <p>Com mais de 5 anos de experiência e centenas de atendimentos realizados em residências, empresas e condomínios, desenvolvemos um método próprio de diagnóstico e resolução que garante resultado desde o primeiro atendimento.</p>
+                <p>Nossa equipe é formada por técnicos certificados, com equipamentos de última geração, prontos para atender 24 horas por dia, 7 dias por semana. Porque acreditamos que o seu conforto não pode esperar.</p>
+                <p>Mais de 98% dos nossos clientes recomendam a Vortex Company — e esse número é a nossa maior conquista.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ OFERTA / PREÇO ════════════════════ -->
+<section class="sec-offer" id="oferta">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Acesso completo ao Serviço Desentupimento Profissional Vortex Company</h2>
+            <p>Tudo o que você precisa para resolver o problema de entupimento de forma definitiva.</p>
+        </div>
+
+        <div class="offer-grid">
+            <div>
+                <span class="label">O QUE INCLUI</span>
+                <ul class="offer-list">
+                    <li><span class="ck">✓</span> Diagnóstico completo da tubulação sem custo adicional</li>
+                    <li><span class="ck">✓</span> Desentupimento profissional com equipamento especializado</li>
+                    <li><span class="ck">✓</span> Atendimento em até 1 hora após o primeiro contato</li>
+                    <li><span class="ck">✓</span> Serviço limpo, sem dano à sua propriedade</li>
+                    <li><span class="ck">✓</span> Garantia de resultado por 7 dias corridos</li>
+                    <li><span class="ck">✓</span> Laudo técnico do serviço realizado</li>
+                    <li><span class="ck">✓</span> Equipe treinada e certificada</li>
+                    <li><span class="ck">✓</span> Orçamento gratuito e sem compromisso</li>
+                </ul>
+            </div>
+
+            <div class="price-box">
+                <div class="price-old">De R$ 197,00</div>
+                <div class="price-lbl">Por apenas</div>
+                <div class="price-val"><sup>R$</sup>47,00</div>
+                <div class="price-inst">ou em até 12x no cartão</div>
+                <a href="https://api.whatsapp.com/send?phone=5511999999999&text=Quero%20contratar%20o%20desentupimento%20profissional%20Vortex%20Company%20por%20R%2447" class="btn btn-gold" target="_blank">
+                    QUERO CONTRATAR COM VORTEX
+                </a>
+                <p class="price-pay">Pagamento via Pix, cartão ou boleto</p>
+                <div class="guarantee">
+                    <h4>Garantia de 7 dias</h4>
+                    <p>Se o problema voltar dentro de 7 dias após o atendimento, retornamos sem custo adicional. Sem burocracia, sem discussão. Sua satisfação é a nossa única meta.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ FAQ ════════════════════ -->
+<section class="sec-faq" id="faq">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Suas objeções respondidas</h2>
+        </div>
+
+        <div class="accordion">
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Posso já ter tentado outros serviços de desentupimento?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Sim! A maioria dos nossos clientes já tentou resolver o problema antes de nos chamar. Nossa metodologia e equipamentos profissionais resolvem o que outros não conseguem.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Em quanto tempo posso ter o primeiro resultado do serviço?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Na maioria dos casos resolvemos no mesmo dia, em 30 a 60 minutos de atendimento. Chegamos em até 1 hora após o contato.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Funciona para qualquer tipo de entupimento?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Sim! Atendemos pias, vasos, ralos, caixas de gordura, fossas, tubulações internas e externas — qualquer nível de obstrução.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Por quanto tempo tenho a garantia do serviço?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Oferecemos garantia de 7 dias corridos. Se o problema voltar dentro desse período, retornamos sem custo algum.
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    A carta Vortex realmente funciona para minha região?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Atendemos toda a região metropolitana. Entre em contato via WhatsApp para confirmar o atendimento na sua localidade — provavelmente atendemos sim!
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-hd">
+                    Para síndicos: isso ajuda mesmo no meu condomínio?
+                    <span class="acc-icon">+</span>
+                </div>
+                <div class="acc-body">
+                    Com certeza! Temos planos especiais para condomínios com contratos de manutenção preventiva, desconto e prioridade no atendimento. Fale conosco.
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-cta" style="margin-top:60px;">
+            <a href="#oferta" class="btn btn-gold">QUERO RESOLVER MEU ENTUPIMENTO AGORA</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+    <p>Vortex Company | Desentupimento Profissional 2024.</p>
+</footer>
+
+<!-- ════════════════════ WHATSAPP FLOAT ════════════════════ -->
+<a class="wa-float" href="https://api.whatsapp.com/send?phone=5511999999999&text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20desentupimento%20Vortex%20Company" target="_blank" title="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<script>
+    // Accordion
+    document.querySelectorAll('.acc-hd').forEach(hd => {
+        hd.addEventListener('click', () => {
+            const item = hd.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+</script>
+</body>
+</html>
